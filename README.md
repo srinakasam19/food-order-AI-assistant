@@ -3,13 +3,13 @@
 ## Deployment & Live Endpoints
 
 Deploy in one click using `render.yaml` (`npm install && npm run build` → `npm start`):
-- **Live Web UI:** `https://<your-app>.onrender.com/`
-- **Live MCP Endpoint (Streamable HTTP):** `https://<your-app>.onrender.com/mcp`
-- **Health Check:** `https://<your-app>.onrender.com/health`
+- **Live Web UI:** `https://food-order-ai-assistant.onrender.com/`
+- **Live MCP Endpoint (Streamable HTTP):** `https://food-order-ai-assistant.onrender.com/mcp`
+- **Health Check:** `https://food-order-ai-assistant.onrender.com/health`
 
 Test `POST /api/eval/token` against the deployed host:
 ```bash
-curl -X POST https://<your-app>.onrender.com/api/eval/token \
+curl -X POST https://food-order-ai-assistant.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet": "veg", "allergens": ["peanuts"], "city": "Bengaluru", "budget": 500}'
 ```
