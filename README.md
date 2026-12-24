@@ -1,5 +1,21 @@
 # Twiggy Genie — Commerce API, MCP Server & AI Food Agent
 
+## Deployment & Live Endpoints
+
+Deploy in one click using `render.yaml` (`npm install && npm run build` → `npm start`):
+- **Live Web UI:** `https://<your-app>.onrender.com/`
+- **Live MCP Endpoint (Streamable HTTP):** `https://<your-app>.onrender.com/mcp`
+- **Health Check:** `https://<your-app>.onrender.com/health`
+
+Test `POST /api/eval/token` against the deployed host:
+```bash
+curl -X POST https://<your-app>.onrender.com/api/eval/token \
+  -H "Content-Type: application/json" \
+  -d '{"diet": "veg", "allergens": ["peanuts"], "city": "Bengaluru", "budget": 500}'
+```
+
+---
+
 Twiggy Genie is a full-stack AI food ordering platform with:
 1. **Twiggy Commerce API** (Express + SQLite via `node:sqlite`, seeded with 120 restaurants and 3,000 dishes).
 2. **Remote Streamable HTTP MCP Server** (`/mcp`) with per-user Bearer authentication and 8 typed tools.
