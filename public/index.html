@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie — AI Food Ordering</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🧞‍♂️</span>
+      <div>
+        <h1>Twiggy Genie</h1>
+        <p class="subtitle">MCP-powered AI Food Assistant</p>
+      </div>
+    </div>
+    <div class="user-bar">
+      <span id="user-badge" class="badge">Not signed in</span>
+      <button id="group-btn" class="btn secondary" title="Create Group Order">👥 Group Order</button>
+      <button id="profile-btn" class="btn secondary">⚙️ Profile</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat-panel">
+      <div id="messages" class="messages">
+        <div class="msg assistant">
+          <div class="msg-body">
+            Namaste! I'm <strong>Genie</strong>, your Twiggy AI assistant. Try saying:
+            <em>"Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian"</em>
+          </div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar">
+        <button type="button" id="voice-btn" class="btn icon" title="Voice Ordering">🎤</button>
+        <input id="chat-input" type="text" placeholder="Ask Genie to order food, track orders, or edit your cart..." autocomplete="off" />
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </section>
+
+    <aside class="side-panel">
+      <div class="card">
+        <h2>🛒 Live Cart</h2>
+        <div id="cart-content" class="cart-empty">Your cart is empty.</div>
+        <div id="cart-actions" class="cart-actions hidden">
+          <button id="confirm-order-btn" class="btn primary full">Confirm & Place Order</button>
+          <button id="clear-cart-btn" class="btn secondary full">Clear Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛵 Live Order Tracker</h2>
+        <div id="orders-content" class="orders-empty">No active orders yet.</div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="profile-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>User Profile & Guardrails</h2>
+      <form id="profile-form">
+        <label>City
+          <select id="prof-city">
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Pune</option>
+          </select>
+        </label>
+        <label>Diet
+          <select id="prof-diet">
+            <option value="veg">Veg</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+            <option value="nonveg">Non-Veg</option>
+          </select>
+        </label>
+        <label>Allergens (comma-separated)
+          <input id="prof-allergens" type="text" placeholder="peanuts, dairy, gluten" />
+        </label>
+        <label>Default Budget (₹)
+          <input id="prof-budget" type="number" value="500" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="close-modal-btn" class="btn secondary">Cancel</button>
+          <button type="submit" class="btn primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
